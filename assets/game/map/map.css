@@ -68,7 +68,7 @@
 
 /* butang kembali ke meja (hab) di bar atas peta */
 .map-back {
-  margin-left: 6px;
+  margin: 0;
   cursor: pointer;
   pointer-events: auto;
 }
