@@ -134,21 +134,27 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ success: false, message: 'Ralat pelayan. Sila cuba lagi.' });
 });
  
-// Start: make sure the public class PUBLIC/0000 exists (rows only), then listen.
-// A database that is down at start-up does not stop the server; /api/health will say so.
-async function start() {
-  try {
-    await ClassModel.ensurePublicClass();
-    if (process.env.NODE_ENV === 'production') {
-      const [[weak]] = await db.query("SELECT COUNT(*) AS n FROM User WHERE password = '123456'");
-      if (weak.n > 0) console.warn(`[security] ${weak.n} account(s) still use the seed password 123456. Change them before going public.`);
-    }
-  } catch (err) {
-    console.error('[start] could not prepare the public class:', err.message);
-  }
-  const server = app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+// Start: LISTEN FIRST, then prepare the database in the background.
+// Render (and other hosts) check that the server opens its port within a few minutes. If the
+// database is slow or asleep, waiting for it BEFORE listen() makes the deploy fail with
+// "Port scan timeout reached, no open ports detected". A database that is down at start-up does
+// not stop the server; /api/health will say so.
+function start() {
+  const server = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
   });
+  // make sure the public class PUBLIC/0000 exists (rows only) - runs after the port is open
+  (async () => {
+    try {
+      await ClassModel.ensurePublicClass();
+      if (process.env.NODE_ENV === 'production') {
+        const [[weak]] = await db.query("SELECT COUNT(*) AS n FROM User WHERE password = '123456'");
+        if (weak.n > 0) console.warn(`[security] ${weak.n} account(s) still use the seed password 123456. Change them before going public.`);
+      }
+    } catch (err) {
+      console.error('[start] could not prepare the public class:', err.message);
+    }
+  })();
   const stop = () => server.close(() => db.end().finally(() => process.exit(0)));
   process.on('SIGTERM', stop);
   process.on('SIGINT', stop);
