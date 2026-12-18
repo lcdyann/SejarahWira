@@ -43,7 +43,7 @@ export const TOUR_UCAPAN = {
   peta: {
     gerak: 'Inilah Peta Sejarah. Gerakkan wiramu dengan W A S D atau anak panah, atau klik di atas jalan untuk berjalan ke sana.',
     era:   'Setiap penanda di jalan ialah satu era. Bila kamu sudah dekat, tekan E untuk membukanya. Era yang masih terkunci hanya terbuka selepas era sebelumnya tamat.',
-    jeda:  'Tekan Esc bila-bila masa untuk berhenti sebentar atau kembali ke meja. Misi yang sudah siap sentiasa disimpan.',
+    jeda:  'Tekan butang Kembali ke meja di sudut atas untuk pulang ke hab, atau tekan Esc untuk berhenti sebentar. Misi yang sudah siap sentiasa disimpan.',
     mula:  'Sekarang giliran kamu! Berjalanlah ke era pertama, tekan E, lalu pilih Mulakan misi. Hamba menunggu di dalam cerita.',
     /* gelembung di peta selepas panduan tamat */
     buka:  'Pergi ke penanda era pertama, tekan E, dan pilih Mulakan misi!'

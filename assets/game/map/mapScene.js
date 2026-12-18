@@ -42,7 +42,8 @@ export class MapScene extends GameScene {
     this.canvas.width = VIEW_W; this.canvas.height = VIEW_H;
     this.ctx = this.canvas.getContext('2d');
     this.root.innerHTML = `
-      <div class="map-top px"><span class="map-title">PETA SEJARAH</span><span class="map-sub">Esc: meja</span></div>
+      <div class="map-top px"><span class="map-title">PETA SEJARAH</span><span class="map-sub">Esc: jeda</span>
+        <button type="button" class="btn-px small map-back">&#8592; Kembali ke meja</button></div>
       <div class="map-prompt px hidden"></div>
       <div class="map-entity"></div>
       <div class="speech-bubble map-bubble hidden"></div>`;
@@ -64,6 +65,12 @@ export class MapScene extends GameScene {
     this.avatarImg.src = this.student.avatar.assetPath;
 
     this.canvas.addEventListener('click', (e) => this.onClick(e));
+    // BUTANG KEMBALI: terus ke meja (hab) tanpa perlu tekan Esc. Kemajuan misi yang siap sudah disimpan.
+    this.root.querySelector('.map-back').addEventListener('click', () => {
+      if (this.paused) return;
+      this.paused = true;
+      this.game.go('HubScene');
+    });
     this.keys({
       onKeyDown: (k) => {
         if (k === 'e' || k === 'Enter') { this.interact(); return true; }

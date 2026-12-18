@@ -65,3 +65,10 @@
   top: 84px;
   max-width: 360px;
 }
+
+/* butang kembali ke meja (hab) di bar atas peta */
+.map-back {
+  margin-left: 6px;
+  cursor: pointer;
+  pointer-events: auto;
+}
